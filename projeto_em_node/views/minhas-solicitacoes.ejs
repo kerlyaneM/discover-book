@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minhas solicitações | DiscoverBook</title>
+    <link rel="stylesheet" href="/css/global.css">
+    <link rel="stylesheet" href="/css/header.css">
+    <link rel="stylesheet" href="/css/perfil.css">
+    <link rel="stylesheet" href="/css/perfil-cores.css">
+    <link rel="stylesheet" href="/css/minhas-solicitacoes.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Karla:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/uicons-regular-rounded/css/uicons-regular-rounded.css">
+</head>
+<body>
+
+<a href="#conteudo-principal" class="pular-conteudo">Pular para o conteúdo</a>
+
+<%- include('partials/topo') %>
+<%- include('partials/header') %>
+<%- include('partials/nav-categorias') %>
+
+<%
+    const temFiltro = filtro !== "todas" || q !== "";
+    const chips = [
+        { chave: "todas", label: "Todas" },
+        { chave: "recebidas", label: "Recebidas" },
+        { chave: "aprovadas", label: "Aprovadas" },
+        { chave: "canceladas", label: "Canceladas" }
+    ];
+    const urlChip = function (chave) {
+        const p = new URLSearchParams();
+        if (chave !== "todas") p.set("status", chave);
+        if (q) p.set("q", q);
+        if (ordem !== "recentes") p.set("ordem", ordem);
+        const s = p.toString();
+        return "/minhas-solicitacoes" + (s ? "?" + s : "");
+    };
+%>
+
+<main id="conteudo-principal" class="perfil-page ms-page">
+
+    <div class="perfil-banner-wrap banner-escola">
+        <div class="perfil-banner">
+            <div class="avatar-anel">
+                <img src="<%= fotoEscola %>" alt="Avatar de <%= nomeExibido %>">
+            </div>
+            <div class="perfil-id">
+                <span class="selo-tipo"><i class="fi fi-rr-graduation-cap" aria-hidden="true"></i> Escola/Instituição</span>
+                <h1>Minhas solicitações</h1>
+                <p>Todos os livros que <%= nomeExibido %> já pediu ao DiscoverBook</p>
+            </div>
+            <div class="perfil-banner-acoes">
+                <a class="ms-btn-banner" href="/escola/<%= escola.id %>"><i class="fi fi-rr-arrow-left" aria-hidden="true"></i> Minha página</a>
+                <a class="ms-btn-banner ms-btn-banner-cheio" href="/acervo"><i class="fi fi-rr-plus" aria-hidden="true"></i> Nova solicitação</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="perfil">
+    <div class="perfil-conteudo">
+
+        <% if (sucesso === "pedido_cancelado") { %>
+            <p class="perfil-sucesso" role="status">Pedido cancelado com sucesso.</p>
+        <% } %>
+        <% if (erro === "nao_cancelavel") { %>
+            <p class="perfil-erro" role="status">Esse pedido já foi entregue ou cancelado e não pode mais ser cancelado.</p>
+        <% } else if (erro === "sem_permissao" || erro === "nao_encontrada" || erro === "sistema") { %>
+            <p class="perfil-erro" role="status">Não foi possível concluir essa ação.</p>
+        <% } %>
+
+        <div class="esc-numeros">
+            <div class="esc-num esc-num-1"><i class="fi fi-rr-book" aria-hidden="true"></i><strong><%= totalPedidos %></strong><span><%= totalPedidos === 1 ? "pedido feito" : "pedidos feitos" %></span></div>
+            <div class="esc-num esc-num-2"><i class="fi fi-rr-hourglass" aria-hidden="true"></i><strong><%= emAndamento %></strong><span>em andamento</span></div>
+            <div class="esc-num esc-num-3"><i class="fi fi-rr-check-double" aria-hidden="true"></i><strong><%= entregues %></strong><span><%= entregues === 1 ? "exemplar entregue" : "exemplares entregues" %></span></div>
+        </div>
+
+        <div class="ms-barra">
+            <nav class="ms-chips" aria-label="Filtrar por situação">
+                <% chips.forEach(function(c) { %>
+                    <a class="ms-chip <%= filtro === c.chave ? 'ativa' : '' %>" href="<%= urlChip(c.chave) %>" <%- filtro === c.chave ? 'aria-current="page"' : '' %>>
+                        <%= c.label %> <span class="ms-chip-n"><%= contagem[c.chave] %></span>
+                    </a>
+                <% }) %>
+            </nav>
+
+            <form class="ms-busca" action="/minhas-solicitacoes" method="GET" role="search">
+                <% if (filtro !== "todas") { %><input type="hidden" name="status" value="<%= filtro %>"><% } %>
+                <input type="search" name="q" value="<%= q %>" placeholder="Buscar livro..." aria-label="Buscar livro">
+                <select name="ordem" aria-label="Ordenar por">
+                    <option value="recentes" <%= ordem === "recentes" ? "selected" : "" %>>Mais recentes</option>
+                    <option value="antigos" <%= ordem === "antigos" ? "selected" : "" %>>Mais antigos</option>
+                </select>
+                <button type="submit">Filtrar</button>
+                <% if (temFiltro || ordem !== "recentes") { %><a class="ms-limpar" href="/minhas-solicitacoes">Limpar</a><% } %>
+            </form>
+        </div>
+
+        <% if (totalPedidos === 0) { %>
+            <div class="esc-vazio ms-vazio" style="flex-direction:column">
+                <span><i class="fi fi-rr-inbox" aria-hidden="true"></i> Você ainda não fez nenhuma solicitação de livros.</span>
+                <a class="ms-vazio-btn" href="/acervo">Explorar o acervo</a>
+            </div>
+        <% } else if (meses.length === 0) { %>
+            <p class="vazio">Nenhuma solicitação encontrada com esse filtro. <a href="/minhas-solicitacoes">Ver todas</a></p>
+        <% } else { %>
+
+            <% meses.forEach(function(mes) { %>
+                <section class="ms-mes" aria-label="<%= mes.titulo %>">
+                    <h2 class="ms-mes-titulo"><%= mes.titulo %> <small><%= mes.itens.length %> <%= mes.itens.length === 1 ? "solicitação" : "solicitações" %></small></h2>
+                    <ul class="ms-lista">
+                        <% mes.itens.forEach(function(item) { %>
+                            <li class="ms-item ms-item-<%= item.statusInfo.cor %>">
+                                <div class="ms-icone"><i class="fi fi-rr-book" aria-hidden="true"></i></div>
+                                <div>
+                                    <strong class="ms-titulo"><%= item.livro %> — <%= item.quantidade %> <%= item.quantidade == 1 ? "exemplar" : "exemplares" %></strong>
+                                    <span class="ms-meta">Enviado em <%= item.dataEnvioFmt %><% if (item.atualizado) { %> · atualizado em <%= item.dataAtualizacaoFmt %><% } %></span>
+                                    <% if (item.obs) { %><span class="ms-obs">Obs.: <%= item.obs %></span><% } %>
+                                </div>
+                                <span class="hist-status hist-status-<%= item.statusInfo.cor %>">
+                                    <i class="fi <%= item.statusInfo.icone %>" aria-hidden="true"></i>
+                                    <%= item.statusInfo.label %>
+                                </span>
+
+                                <% if (item.status === "cancelada") { %>
+                                    <p class="ms-cancelado-em">Cancelado<%= item.dataAtualizacaoFmt ? " em " + item.dataAtualizacaoFmt : "" %></p>
+                                <% } else { %>
+                                    <ol class="ms-passos" aria-label="Andamento do pedido">
+                                        <% item.passos.forEach(function(p) { %>
+                                            <li class="ms-passo <%= p.feito ? 'ms-passo-feito' : '' %> <%= p.atual ? 'ms-passo-atual' : '' %>" <%- p.atual ? 'aria-current="step"' : '' %>><%= p.label %></li>
+                                        <% }) %>
+                                    </ol>
+                                <% } %>
+
+                                <% if (item.cancelavel || item.status === "entregue") { %>
+                                    <div class="ms-acoes">
+                                        <% if (item.status === "entregue") { %>
+                                            <a class="ms-link-acao" href="/escola/<%= escola.id %>#publicar"><i class="fi fi-rr-camera" aria-hidden="true"></i> Mostrar o livro em uso</a>
+                                        <% } %>
+                                        <% if (item.cancelavel) { %>
+                                            <form action="/carrinho/pedido/<%= item.id %>/cancelar" method="POST">
+                                                <button type="submit" class="hist-btn-cancelar" onclick="return confirm('Cancelar este pedido?')">
+                                                    <i class="fi fi-rr-cross-circle" aria-hidden="true"></i> Cancelar pedido
+                                                </button>
+                                            </form>
+                                        <% } %>
+                                    </div>
+                                <% } %>
+                            </li>
+                        <% }) %>
+                    </ul>
+                </section>
+            <% }) %>
+
+        <% } %>
+
+    </div>
+    </div>
+
+</main>
+
+<%- include('partials/footer') %>
+
+<a href="https://wa.me/5599999999999" class="whatsapp" target="_blank" aria-label="Falar no WhatsApp">
+    <img src="/img/whatsapp.png" alt="WhatsApp">
+</a>
+
+</body>
+</html>

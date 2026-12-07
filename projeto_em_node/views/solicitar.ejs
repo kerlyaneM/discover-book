@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peça um livro | DiscoverBook</title>
+    <link rel="stylesheet" href="/css/global.css">
+    <link rel="stylesheet" href="/css/header.css">
+    <link rel="stylesheet" href="/css/perfil.css">
+    <link rel="stylesheet" href="/css/admin-pedidos.css">
+    <link rel="stylesheet" href="/css/relatos.css">
+    <link rel="stylesheet" href="/css/escola.css">
+    <link rel="stylesheet" href="/css/repasse.css">
+    <link rel="stylesheet" href="/css/solicitar.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Karla:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/uicons-regular-rounded/css/uicons-regular-rounded.css">
+</head>
+<body>
+
+<a href="#conteudo-solicitar" class="pular-conteudo">Pular para o conteúdo</a>
+
+<%- include('partials/topo') %>
+<%- include('partials/header') %>
+<%- include('partials/nav-categorias') %>
+
+<main id="conteudo-solicitar" class="perfil-page repasse-page">
+
+    <!-- ===================== FAIXA ROXA ===================== -->
+    <section class="rel-hero rp-hero sl-hero" aria-labelledby="t-sl">
+        <div class="rel-hero-in">
+            <div>
+                <span class="rel-eyebrow">Pedido de livro</span>
+                <h1 id="t-sl">Não achou o livro<br>que <em>precisa?</em> Peça aqui</h1>
+                <p>
+                    Procure primeiro no <a href="/acervo">acervo</a>. Se o título que sua escola
+                    precisa não estiver lá, conte pra gente: a equipe tenta conseguir com os doadores.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <div class="rp-miolo">
+
+        <% if (sucesso === "1") { %>
+            <p class="perfil-sucesso sl-aviso" role="status">
+                Pedido enviado! A equipe entra em contato pelo WhatsApp informado.
+                Acompanhe o andamento em <a href="/minhas-solicitacoes">Minhas solicitações</a>.
+            </p>
+        <% } %>
+
+        <% if (erro === "dados") { %>
+            <p class="perfil-erro" role="alert">Preencha todos os campos obrigatórios. A quantidade deve ser um número de 1 a 999.</p>
+        <% } else if (erro) { %>
+            <p class="perfil-erro" role="alert">Não foi possível enviar seu pedido. Tente novamente.</p>
+        <% } %>
+
+        <h2 class="rp-titulo">Qual livro sua escola precisa?</h2>
+
+        <form action="/solicitar" method="POST" class="rp-form">
+
+            <div class="rp-bloco rp-bloco-roxo">
+                <h3><span class="rp-bol">1</span> Qual livro?</h3>
+                <div class="rp-grid">
+                    <div>
+                        <label for="livro">Título do livro</label>
+                        <input type="text" id="livro" name="livro" value="<%= livroSugerido %>" maxlength="200" placeholder="Ex: Dom Casmurro" required>
+                    </div>
+                    <div>
+                        <label for="quantidade">Quantos exemplares</label>
+                        <input type="number" id="quantidade" name="quantidade" min="1" max="999" value="1" required>
+                    </div>
+                </div>
+
+                <label for="obs">Observação <small>(opcional)</small></label>
+                <input type="text" id="obs" name="obs" maxlength="500" placeholder="Autor, edição, série em que será usado…">
+            </div>
+
+            <div class="rp-bloco rp-bloco-ocre">
+                <h3><span class="rp-bol">2</span> Dados para contato</h3>
+
+                <div class="rp-grid sl-iguais">
+                    <div>
+                        <label for="escola">Nome da escola</label>
+                        <input type="text" id="escola" name="escola" value="<%= escolaNome %>" required>
+                    </div>
+                    <div>
+                        <label for="responsavel">Responsável</label>
+                        <input type="text" id="responsavel" name="responsavel" required>
+                    </div>
+                </div>
+
+                <div class="rp-grid sl-iguais">
+                    <div>
+                        <label for="cidade">Cidade</label>
+                        <input type="text" id="cidade" name="cidade" value="<%= cidade %>" required>
+                    </div>
+                    <div>
+                        <label for="telefone">WhatsApp</label>
+                        <input type="text" id="telefone" name="telefone" inputmode="tel" autocomplete="tel" placeholder="(98) 99999-9999" required>
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" class="rp-enviar"><i class="fi fi-rr-paper-plane" aria-hidden="true"></i> Enviar pedido</button>
+        </form>
+
+    </div>
+
+</main>
+
+<%- include('partials/footer') %>
+
+</body>
+</html>

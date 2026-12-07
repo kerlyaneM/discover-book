@@ -1,0 +1,23 @@
+/* Página /solicitar: usa a faixa (relatos.css) e o formulário (repasse.css);
+   aqui só os ajustes específicos dela. */
+
+/* Faixa de uma coluna só (não tem leque de capas) */
+.sl-hero .rel-hero-in {
+    grid-template-columns: 1fr;
+    padding-bottom: 64px;
+}
+.sl-hero .rel-hero-in p { max-width: 640px; }
+.sl-hero .rel-hero-in p a { color: #f1c887; font-weight: 800; }
+
+/* Duas colunas iguais nos campos de contato */
+.sl-iguais { grid-template-columns: 1fr 1fr; }
+.sl-iguais + .sl-iguais { margin-top: 14px; }
+
+.sl-aviso a { color: inherit; font-weight: 800; text-decoration: underline; }
+
+@media (max-width: 640px) {
+    .sl-iguais { grid-template-columns: 1fr; }
+}
+
+/* Respiro entre a linha de campos e o campo logo abaixo */
+.rp-bloco .rp-grid + label { margin-top: 14px; }

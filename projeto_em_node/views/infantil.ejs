@@ -1,0 +1,44 @@
+<%# Página "Infantil": só os dados. O visual está em partials/categoria-pagina.ejs %>
+<%
+const cfg = {
+    nivel: "infantil",
+    titulo: "Infantil",
+    css: "/css/infantil.css",
+    eyebrow: "Educação Infantil · até 5 anos",
+    texto: "Livros de colorir, primeiras leituras e contos para encantar os pequenos leitores que estão começando a descobrir as histórias.",
+    secoes: [
+        { id: "colorir", titulo: "Livros de Colorir", curto: "Pra colorir", icone: "lapis", tag: "Colorir",
+          desc: "Traços grandes e cenas divertidas pra soltar a criatividade.",
+          livros: [
+              { img: "/img/galinha.webp", titulo: "A Galinha Vermelha" },
+              { img: "/img/animais.jpg", titulo: "Explorando com os Animais" },
+              { img: "/img/chapeuzinho.webp", titulo: "Chapeuzinho Vermelho" },
+              { img: "/img/encontro.webp", titulo: "Um Encontro" },
+              { img: "/img/chapeuzinho.webp", titulo: "Chapeuzinho Vermelho" },
+              { img: "/img/chapeuzinho.webp", titulo: "Chapeuzinho Vermelho" },
+              { img: "/img/chapeuzinho.webp", titulo: "Chapeuzinho Vermelho" },
+          ] },
+        { id: "primeiras-leituras", titulo: "Primeiras leituras", curto: "Primeiras leituras", icone: "livro", tag: "1ª leitura",
+          desc: "Poucas palavras e muita figura pra começar a ler.",
+          livros: [
+              { img: "/img/galinha.webp", titulo: "A Galinha Vermelha" },
+              { img: "/img/animais.jpg", titulo: "Explorando com os Animais" },
+              { img: "/img/chapeuzinho.webp", titulo: "Chapeuzinho Vermelho" },
+              { img: "/img/encontro.webp", titulo: "Um Encontro" },
+              { img: "/img/chapeuzinho.webp", titulo: "Chapeuzinho Vermelho" },
+              { img: "/img/chapeuzinho.webp", titulo: "Chapeuzinho Vermelho" },
+          ] },
+        { id: "contos", titulo: "Contos Infantis", curto: "Contos", icone: "lua", tag: "Conto",
+          desc: "Histórias queridas pra ouvir, sonhar e recontar.",
+          livros: [
+              { img: "/img/galinha.webp", titulo: "A Galinha Vermelha" },
+              { img: "/img/animais.jpg", titulo: "Explorando com os Animais" },
+              { img: "/img/chapeuzinho.webp", titulo: "Chapeuzinho Vermelho" },
+              { img: "/img/encontro.webp", titulo: "Um Encontro" },
+              { img: "/img/chapeuzinho.webp", titulo: "Chapeuzinho Vermelho" },
+              { img: "/img/chapeuzinho.webp", titulo: "Chapeuzinho Vermelho" },
+          ] },
+    ]
+};
+%>
+<%- include("partials/categoria-pagina", { cfg: cfg }) %>
